@@ -30,6 +30,22 @@ Before building, confirm with the user what goes public. Site rule (owner): **cl
 only**. A result is ready when it forms a coherent, settled story; open investigations,
 defect hunts and provisional numbers stay off the site. When in doubt, ask.
 
+## 0a. Place it in the catalogue
+
+The catalogue (`/benchmarks`, `src/BenchmarksIndex.jsx`) filters on three fields of the
+registry entry in `src/data/benchmarks.ts` (`BenchmarkMeta` in `src/data/types.ts`). Settle
+them with the user before building; they also drive the hero chips.
+
+| Field | Meaning | Values today | Adding a new value |
+|---|---|---|---|
+| `suite` | the programme the benchmark comes from | `Core benchmarks` (established community benchmarks: RB3, RB2, FAC3, SED, FSI), `DNS validation` (the DNS campaign: DKT, HS, NV, OBK, JEF) | Free string; the filter list is derived from the entries (`benchmarkSuites`), so a new suite appears by using it. But `src/data/benchmarks.test.ts` pins the exact list, and the hero rules (template section 1) define naming only for these two suites: a new suite needs a decision on whether its pages are named by tag or by short title, recorded in the template. Ask the owner. |
+| `model` | the physics | `Two-Phase`, `Newtonian`, `Particulate`, `Fluid-Structure` | Free string, derived the same way (`benchmarkModels`); reuse an existing value unless the physics really differs. |
+| `dimension` | the space the simulation runs in | `2D`, `3D` | Typed `"2D" \| "3D"`; the filter options are hard-coded in `BenchmarksIndex.jsx`. Anything else is a code change. |
+
+The other fields (`tag`, `shortTitle`, `reynolds`, `levels`, `summary`, `thumb`,
+`comparisonAxis`, `tabs`) are in template section 3. `tabs` must equal the page's own tab
+row (`src/pages/hero.test.ts`).
+
 ## 1. Work on a branch of its own
 
 - Never work on `master`, and never on another feature's branch (its PR would carry your
@@ -89,8 +105,11 @@ copy) you touched, and check the diff is only what you intended.
 ## 5. Page and data module
 
 - Tabs, in this order: Introduction · Definition · results tab(s) · further study tabs ·
-  Reference Data (· Conclusion and Bibliography last, classical pages only). Tab ids
-  `introduction`, `definition`, `reference-data` are fixed. **No Validation tab.**
+  Reference Data (· Conclusion and Bibliography last, classical pages only). Introduction,
+  Definition and Reference Data are fixed in label and id (`introduction`, `definition`,
+  `reference-data`). The results tab is often called Results, but may carry a specific
+  label (FSI: FSI Tests / CFD Tests / CSM Tests; NV: Baseline / Concentration Series;
+  OBK: Ratio Ladder; JEF: The Orbit). **No Validation tab.**
 - Hero: copy from a page of the same suite; breadcrumb, chips and the one green title part
   follow template section 1 (`src/pages/hero.test.ts` checks them).
 - Plots only through `<ComparisonPanel specs={...} />` fed by `PlotSpec`s; asset URLs only

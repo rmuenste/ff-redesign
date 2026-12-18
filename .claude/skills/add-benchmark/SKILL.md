@@ -115,10 +115,10 @@ copy) you touched, and check the diff is only what you intended.
   page renders only the active tab (`{tab === "..." && <XTab />}`), a `ComparisonPanel`
   fetches its plot JSON when it mounts, and Plotly itself is loaded lazily on the first
   plot. Keep that pattern; do not render hidden tabs or prefetch plot files.
-- But keep the tab row short: at most six tabs (the most any page has today: FSI, NV,
-  OBK, JEF), labels of one or two words. The row never wraps; it scrolls sideways with
-  a hidden scrollbar, so on a phone only about three tabs are visible and the rest are
-  easy to miss. When a further aspect would make a seventh tab, put it inside an existing
+- But keep the tab row short: at most six tabs (owner decision, 2026-12-18; the most any
+  page has today: FSI, NV, OBK, JEF), labels of one or two words. The row never wraps; on
+  a phone it scrolls sideways, which works well (checked by the owner on a phone), so
+  leave that behaviour as it is. When a further aspect would make a seventh tab, put it inside an existing
   tab instead: a selector above one `ComparisonPanel` (the sedimentation case selector),
   the panel's own metric selector, or a divider-headed section (FAC3's case blocks).
   More than six needs the owner's decision.

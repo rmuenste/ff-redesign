@@ -110,6 +110,11 @@ copy) you touched, and check the diff is only what you intended.
   `reference-data`). The results tab is often called Results, but may carry a specific
   label (FSI: FSI Tests / CFD Tests / CSM Tests; NV: Baseline / Concentration Series;
   OBK: Ratio Ladder; JEF: The Orbit). **No Validation tab.**
+- Give each distinct aspect of the result its own tab (a study, a sensitivity, a control
+  run) rather than one long Results page. Besides readability this keeps loading light: a
+  page renders only the active tab (`{tab === "..." && <XTab />}`), a `ComparisonPanel`
+  fetches its plot JSON when it mounts, and Plotly itself is loaded lazily on the first
+  plot. Keep that pattern; do not render hidden tabs or prefetch plot files.
 - Hero: copy from a page of the same suite; breadcrumb, chips and the one green title part
   follow template section 1 (`src/pages/hero.test.ts` checks them).
 - Plots only through `<ComparisonPanel specs={...} />` fed by `PlotSpec`s; asset URLs only
